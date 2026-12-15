@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142824">
+<title>Rookridge Chess</title>
+<style>
+/*FONT*/
+:root{color-scheme:dark;--cream:#f6f0df;--muted:#b3c2b8;--gold:#f1cb69;--line:#d5e8c32c;--surface:#132420eb;--head:Barlow,"Arial Narrow",sans-serif;--body:RidgeSans,Arial,sans-serif;--light:#e1cda3;--dark:#61906e}
+*{box-sizing:border-box}body{margin:0;background:#1f3831;color:var(--cream);font:15px var(--body);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.53}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ffdd79;outline-offset:4px}button,a{-webkit-tap-highlight-color:transparent}a{color:var(--gold)}[hidden]{display:none!important}
+#landscape,.shade{position:fixed;inset:0;width:100%;height:100%;z-index:-2}.shade{z-index:-1;background:linear-gradient(90deg,#0c201dd9 0%,#142924aa 35%,#172d2640 67%,#13272010),linear-gradient(0deg,#0d1c1975,transparent 43%)}body.in-game .shade{background:#0c1e1ace}
+header.site{height:74px;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(22px,5.3vw,94px);border-bottom:1px solid #e2f3d522;background:#14282356;backdrop-filter:blur(9px)}.brand{font:700 25px var(--head);letter-spacing:.08em;color:var(--cream);background:none;border:0;padding:0;display:flex;align-items:center;gap:10px}.brand-mark{color:var(--gold);font:25px ChessGlyph,serif}.nav{display:flex;gap:10px;align-items:center}.top-link{background:none;border:0;color:#e2eadc;padding:9px 12px;font-weight:bold;text-decoration:none}.top-link:hover{background:#dceaca16;border-radius:7px}.top-link.download{border:1px solid #c4d2ac52;border-radius:7px}
+main{max-width:1600px;margin:auto;padding:clamp(30px,5.7vh,70px) clamp(22px,5.3vw,94px) 44px}.home{width:min(735px,59vw)}.hero{margin-bottom:clamp(24px,4.4vh,44px)}.eyebrow{margin:0 0 8px;color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.22em;text-transform:uppercase}.hero h1{font:700 clamp(82px,9vw,146px)/.82 var(--head);letter-spacing:.004em;margin:0 0 18px;text-shadow:0 5px 17px #11231d55}.hero h1 em{font-style:normal;color:var(--gold)}.hero p:last-child{color:#d1dacf;font-size:16px;line-height:1.5;max-width:420px;margin:0}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{isolation:isolate;text-align:left;position:relative;overflow:hidden;color:#fff8e9;display:flex;align-items:center;gap:14px;min-height:82px;padding:12px 17px;border-radius:13px;border:1px solid #ffffff36;background:linear-gradient(118deg,var(--a),var(--b));box-shadow:0 7px 16px #0a131b38;transition:transform .16s,filter .16s}.tile:after{position:absolute;z-index:-1;content:"";width:144px;height:144px;border-radius:100%;background:#fff1cf12;right:-62px;top:-48px;box-shadow:0 0 0 13px #d9e9fd0a}.tile:hover{transform:translateY(-3px);filter:brightness(1.16)}.tile .title{font:700 clamp(21px,2.2vw,30px)/1 var(--head);text-transform:uppercase;letter-spacing:.035em;display:block}.tile .sub{display:block;font-size:13px;margin-top:5px;line-height:1.25;color:#fff4e3}.tile .ico{font-family:ChessGlyph,var(--body);font-size:32px;width:39px;text-align:center;flex:none}.tile .arrow{margin-left:auto;font-size:19px;opacity:.73}.green{--a:#278451;--b:#1a543b}.amber{--a:#a7772a;--b:#77541e}.teal{--a:#23879a;--b:#1b526f}.blue{--a:#326eb8;--b:#273e7c}.purple{--a:#754da6;--b:#4b326f}.orange{--a:#ae5a38;--b:#873f29}
+.daily{margin-top:12px;width:100%;border:1px solid #f9de82;border-radius:11px;background:linear-gradient(115deg,#e9b84d,#f3d475);color:#292316;display:flex;align-items:center;text-align:left;gap:13px;padding:10px 17px;min-height:65px;box-shadow:0 7px 20px #101b1557}.daily:hover{filter:brightness(1.08)}.daily b{display:block;font:700 24px var(--head);text-transform:uppercase;letter-spacing:.06em}.daily small{display:block;font-size:13px}.daily .date{margin-left:auto;font-weight:900;font-size:12px;letter-spacing:.13em}.daily .daily-icon{font-size:28px}
+.resume{margin-top:12px;width:100%;text-align:left}.secondary{border:1px solid var(--line);background:#1a342cc9;color:var(--cream);border-radius:8px;padding:10px 13px;font-weight:bold}.secondary:hover{background:#28483c}.primary{color:#241e11;background:var(--gold);border:1px solid #f6db87;border-radius:8px;padding:10px 15px;font-weight:900}.primary:hover{background:#ffe398}.text-button{border:0;background:none;color:var(--gold);padding:6px 4px;font-weight:bold}.text-button:hover{text-decoration:underline}.small{font-size:13px;color:var(--muted);line-height:1.5}.group{display:flex;gap:8px;flex-wrap:wrap}.group>*{min-width:0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.stack{display:grid;gap:12px}.field{display:grid;gap:6px;font-weight:bold;color:#e4ebdc}.field input,.field select{width:100%;min-width:0;padding:10px 11px;border-radius:7px;border:1px solid #a9c1a94d;background:#192e27;color:var(--cream)}.field.check{display:flex;align-items:center}.field input[type=checkbox]{width:auto;accent-color:#efcc6e}
+dialog{width:min(510px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:0;color:var(--cream);border:1px solid #a6c7a459;border-radius:16px;background:#122720;box-shadow:0 20px 75px #0008}dialog::backdrop{background:#07150fc7;backdrop-filter:blur(6px)}.modal{padding:21px 24px 24px}.modal h2,.side h2{font:700 35px/.94 var(--head);text-transform:uppercase;letter-spacing:.035em;margin:0}.modal .title-row{margin-bottom:17px}.close{font-size:21px;line-height:1;border:1px solid var(--line);background:#243a31;color:var(--cream);border-radius:7px;padding:6px 9px}.detail{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#1a332a}.detail p{margin:5px 0 0}.feedback{margin:0;min-height:1.2em;color:#ffcf89}.divider{height:1px;background:var(--line);margin:3px 0}.profile-preview{display:grid;grid-template-columns:repeat(6,1fr);border-radius:9px;overflow:hidden}.profile-preview span{display:grid;place-items:center;aspect-ratio:1;font-size:clamp(22px,7vw,40px);background:var(--light)}.profile-preview span:nth-child(even){background:var(--dark)}
+.match{max-width:1100px;margin:auto}.match-top{margin-bottom:13px}.match-top h1{font:700 clamp(30px,5vw,46px)/1 var(--head);text-transform:uppercase;margin:0}.match-top p{margin:5px 0 0}.match-layout{display:grid;align-items:start;grid-template-columns:minmax(0,660px) minmax(245px,355px);gap:19px}.board-column{width:min(100%,max(260px,calc(100dvh - 246px)));margin:0 auto}.player{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#142922;margin:6px 0}.player.active{border-color:#d8bd69}.player .seat{color:#c7d2c2;font-size:12px}.player .turn-marker{color:#f3d886;font-size:12px}.board-frame{padding:6px;border-radius:9px;background:#292d24;border:1px solid #a4a77979;box-shadow:0 10px 28px #0006}.board{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));width:100%;aspect-ratio:1;isolation:isolate;overflow:hidden;border-radius:4px}.sq{position:relative;padding:0;border:0;line-height:1;color:#111;background:var(--light);display:grid;place-items:center;min-width:0;min-height:0}.sq.dark{background:var(--dark)}.sq.last{box-shadow:inset 0 0 0 100px #f8d45857}.sq.selected{box-shadow:inset 0 0 0 100px #ffd457a0}.sq.check{box-shadow:inset 0 0 0 100px #bd4039a8}.sq:focus-visible{z-index:2;outline-offset:-4px}.sq.target:after{content:"";position:absolute;width:23%;height:23%;border-radius:100%;background:#193b27a1;pointer-events:none}.sq.target.occupied:after{width:86%;height:86%;background:none;border:3px solid #2a40268c}.sq .coordinate{position:absolute;font:700 clamp(8px,1vw,12px) var(--body);color:#162925;left:3px;top:2px;pointer-events:none}.sq .file{left:auto;right:3px;top:auto;bottom:2px}
+.glyph{font-family:ChessGlyph,serif;line-height:1;pointer-events:none;user-select:none}.sq .glyph{font-size:clamp(22px,6.7vw,61px)}.board-frame{container-type:inline-size}.sq .glyph{font-size:10.1cqw}.glyph.white{color:#fff6dd;text-shadow:-1px -1px 0 #4d473d,1px -1px 0 #4d473d,-1px 1px 0 #4d473d,1px 1px 0 #4d473d,0 2px 3px #0007}.glyph.black{color:#202d2b;text-shadow:0 1px 0 #c7ba97,0 2px 3px #0005}.glyph.letters{font:700 .8em var(--head);border-radius:50%;display:inline-grid;place-items:center;width:1.32em;height:1.32em;background:#efe2c1;color:#1c2923;text-shadow:none;border:1px solid #39413a}.glyph.letters.black{background:#22342e;color:#f5e4bd}.sq .glyph.letters{font-size:6.4cqw}
+.circular{display:block;position:relative;background:#202f28}.circular .sq{position:absolute;inset:0;display:block;pointer-events:auto;clip-path:var(--wedge)}.circular .sq .glyph,.circular .sq .ring-label{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);font-size:5.1cqw}.circular .sq .glyph.letters{font-size:3.25cqw}.circular .sq.target:after{left:var(--x);top:var(--y);width:2.4%;height:2.4%;transform:translate(-50%,-50%)}.circular .sq.target.occupied:after{width:5.4%;height:5.4%;border-width:2px}.circular .sq:focus-visible,.circular .sq.selected{background:#e9b75d}.circular .sq .ring-label{color:#25362c;opacity:.7;font:700 2.2cqw var(--body);pointer-events:none}.ring-center{position:absolute;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);font:10cqw ChessGlyph,serif;color:#cab78273}
+.side{border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:15px;display:grid;gap:11px}.side h2{font-size:26px}.status{padding:10px 11px;border-radius:7px;background:#2c4634;font-weight:900;min-height:38px}.status.end{background:#e2c467;color:#232111}.history{max-height:min(34vh,270px);min-height:88px;overflow:auto;border:1px solid var(--line);border-radius:7px;background:#12251e}.history-line{display:grid;grid-template-columns:34px 1fr 1fr;align-items:center;min-height:29px}.history-line:nth-child(odd){background:#d4e7bb0c}.history-line .count{padding-left:10px;color:#b4c7b2;font-size:12px}.history button{border:0;background:none;color:#e7eddf;text-align:left;padding:6px}.history button:hover,.history button[aria-current=true]{background:#bccd9a38;color:#ffe48e}.history p{padding:0 10px}.replay{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.replay button{padding:6px}.room-info{border:1px solid var(--line);background:#1f362b;border-radius:8px;padding:8px;display:grid;gap:7px}.room-info p{margin:0}.room-link{font-family:monospace;letter-spacing:.12em;color:#ffe08b;font-size:16px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}th,td{padding:8px 5px;border-bottom:1px solid var(--line)}th{color:#c3d3bf}.promotion{display:flex;justify-content:space-between;gap:7px}.promotion button{flex:1;font-size:38px}
+@media(max-width:1020px){.home{width:min(640px,76vw)}}
+@media(max-width:720px){header.site{height:60px}.nav{gap:3px}.top-link{padding:7px;font-size:12px}.brand{font-size:20px;gap:4px}.brand-mark{font-size:18px}main{padding-top:30px}.home{width:100%}.hero h1{font-size:clamp(62px,14vw,104px)}.hero p:last-child{max-width:315px;font-size:14px}.hero{margin-bottom:23px}.tile{min-height:73px;padding:9px 9px;gap:6px}.tile .ico{width:29px;font-size:23px}.tile .title{font-size:clamp(18px,4vw,25px)}.tile .sub{font-size:11px}.tile .arrow{display:none}.shade{background:linear-gradient(105deg,#0c211ce8,#142924a3 70%,#172d2645)}.daily .date{font-size:10px}.match-layout{grid-template-columns:1fr}.board-column{width:min(100%,540px)}.side{width:min(100%,540px);margin:auto}.match-top{width:min(100%,540px);margin:0 auto 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<canvas id="landscape" aria-hidden="true"></canvas><div class="shade"></div>
+<header class="site">
+  <button class="brand" id="brand" aria-label="Rookridge home"><span class="brand-mark">♜</span> ROOKRIDGE</button>
+  <nav class="nav" aria-label="Main navigation"><button class="top-link" id="help">How to play</button><a class="top-link download" id="download" download="index.html" href="./index.html">↓ Offline HTML</a></nav>
+</header>
+<main>
+  <section class="home" id="home">
+    <div class="hero">
+      <p class="eyebrow">The hillside chess club</p>
+      <h1>ROOK<em>RIDGE</em></h1>
+      <p>Pick your opponent, try a new board, or give your friends a room code and play together.</p>
+    </div>
+    <div class="menu">
+      <button class="tile green" data-menu="bot"><span class="ico" aria-hidden="true">♞</span><span><strong class="title">Play a Bot</strong><span class="sub">36 levels · 100 to 3600</span></span><span class="arrow" aria-hidden="true">›</span></button>
+      <button class="tile amber" data-menu="variant"><span class="ico" aria-hidden="true">◈</span><span><strong class="title">Chess Variants</strong><span class="sub">Diagonal &amp; Circular</span></span><span class="arrow" aria-hidden="true">›</span></button>
+      <button class="tile teal" data-menu="online"><span class="ico" aria-hidden="true">◎</span><span><strong class="title">Play Online</strong><span class="sub">Host, join, or spectate</span></span><span class="arrow" aria-hidden="true">›</span></button>
+      <button class="tile blue" data-menu="club"><span class="ico" aria-hidden="true">♛</span><span><strong class="title">Friend Standings</strong><span class="sub">Club Elo &amp; match records</span></span><span class="arrow" aria-hidden="true">›</span></button>
+      <button class="tile purple" data-menu="custom"><span class="ico" aria-hidden="true">♚</span><span><strong class="title">Customize</strong><span class="sub">Boards, pieces &amp; nickname</span></span><span class="arrow" aria-hidden="true">›</span></button>
+      <button class="tile orange" data-menu="local"><span class="ico" aria-hidden="true">♟</span><span><strong class="title">Pass &amp; Play</strong><span class="sub">Two players on this device</span></span><span class="arrow" aria-hidden="true">›</span></button>
+    </div>
+    <button class="daily" id="daily"><span class="daily-icon" aria-hidden="true">☀</span><span><b>Daily Challenge</b><small id="daily-caption">Play today’s opening against the daily bot</small></span><span class="date" id="daily-date"></span></button>
+    <button class="secondary resume" id="resume" hidden>Resume match ›</button>
+  </section>
+  <section class="match" id="match" hidden>
+    <div class="row match-top">
+      <div><h1 id="match-title"></h1><p id="match-sub" class="small"></p></div>
+      <button class="secondary" id="home-button">← Home</button>
+    </div>
+    <div class="match-layout">
+      <div class="board-column">
+        <div id="top-player" class="player"></div>
+        <div class="board-frame"><div id="board" class="board" role="group" aria-label="Chessboard"></div></div>
+        <div id="bottom-player" class="player"></div>
+      </div>
+      <aside class="side">
+        <div class="status" id="status" role="status"></div>
+        <div class="room-info" id="room-info" hidden></div>
+        <div class="row"><h2>Moves</h2><button class="text-button" id="flip">Flip board</button></div>
+        <div class="history" id="history"></div>
+        <div class="replay" aria-label="Replay controls">
+          <button class="secondary" id="replay-start" aria-label="First position">⏮</button>
+          <button class="secondary" id="replay-prev" aria-label="Previous move">‹</button>
+          <button class="secondary" id="replay-next" aria-label="Next move">›</button>
+          <button class="secondary" id="replay-end" aria-label="Live position">⏭</button>
+        </div>
+        <div class="group"><button class="secondary" id="undo">Undo</button><button class="secondary" id="rematch">New match</button><button class="secondary" id="resign">Resign</button></div>
+        <p class="feedback small" id="match-note" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="modal"><div class="row title-row"><h2 id="dialog-title"></h2><button class="close" id="dialog-close" aria-label="Close">×</button></div><div id="dialog-body"></div></div></dialog>
+<script id="rules">
+/*ENGINE*/
+</script>
+<script>
+/*SCENE*/
+/*APP*/
+</script>
+</body>
+</html>
